@@ -21,6 +21,11 @@ const sessionRoute = require('./routes/SessionRoutes')
 
 app.use(cors())
 app.use(express.json())
+
+app.get('/', (req, res) => {
+  res.json({ name: 'Mask Stock API', version: '1.0.0', status: 'ok' })
+})
+
 app.use('/users', userRoute)
 app.use('/hospitals', hospitalRoute)
 app.use('/orders', orderRoute)
